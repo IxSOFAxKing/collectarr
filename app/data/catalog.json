@@ -1,0 +1,3773 @@
+{
+ "kometa": "3.0.0",
+ "collections": [
+  {
+   "id": "basic",
+   "off": [],
+   "title": "New releases",
+   "desc": "Newly released titles and new episodes.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "episodes",
+     "New Episodes"
+    ],
+    [
+     "released",
+     "Newly Released"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/basic",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "imdb",
+   "off": [],
+   "title": "IMDb charts",
+   "desc": "Top 250, most popular and lowest rated on IMDb.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "lowest",
+     "IMDb Lowest Rated"
+    ],
+    [
+     "popular",
+     "IMDb Popular"
+    ],
+    [
+     "top",
+     "IMDb Top 250"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/imdb",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "tmdb",
+   "off": [],
+   "title": "TMDb charts",
+   "desc": "Popular, top rated, trending and airing now on TMDb.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "airing",
+     "TMDb Airing Today"
+    ],
+    [
+     "air",
+     "TMDb On The Air"
+    ],
+    [
+     "popular",
+     "TMDb Popular"
+    ],
+    [
+     "top",
+     "TMDb Top Rated"
+    ],
+    [
+     "trending",
+     "TMDb Trending"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/tmdb",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "letterboxd",
+   "off": [
+    "imdb_top_250",
+    "oscars",
+    "cannes"
+   ],
+   "title": "Letterboxd lists",
+   "desc": "Well-known Letterboxd lists, such as the Top 500 and AFI 100.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "1001_movies",
+     "1,001 To See Before You Die"
+    ],
+    [
+     "afi_100",
+     "AFI 100 Years 100 Movies"
+    ],
+    [
+     "boxofficemojo_100",
+     "Box Office Mojo All Time 100"
+    ],
+    [
+     "cannes",
+     "Cannes Palme d'Or Winners"
+    ],
+    [
+     "edgarwright",
+     "Edgar Wright's 1,000 Favorites"
+    ],
+    [
+     "imdb_top_250",
+     "IMDb Top 250 (Letterboxd)"
+    ],
+    [
+     "top_500",
+     "Letterboxd Top 500"
+    ],
+    [
+     "oscars",
+     "Oscar Best Picture Winners"
+    ],
+    [
+     "rogerebert",
+     "Roger Ebert's Great Movies"
+    ],
+    [
+     "sight_sound",
+     "Sight & Sound Greatest Films"
+    ],
+    [
+     "animation",
+     "Top 250 Animation"
+    ],
+    [
+     "black_directors",
+     "Top 250 Black-Directed"
+    ],
+    [
+     "documentaries",
+     "Top 250 Documentaries"
+    ],
+    [
+     "horror",
+     "Top 250 Horror"
+    ],
+    [
+     "most_fans",
+     "Top 250 Most Fans"
+    ],
+    [
+     "women_directors",
+     "Top 250 Women-Directed"
+    ],
+    [
+     "international",
+     "Top 250 International"
+    ],
+    [
+     "science",
+     "Top 250 Sci-Fi Films"
+    ],
+    [
+     "western",
+     "Top 100 Western Films"
+    ],
+    [
+     "silent",
+     "Top 100 Silent Films"
+    ],
+    [
+     "million",
+     "One Million Watched Club"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/letterboxd",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "simkl",
+   "off": [],
+   "title": "Simkl trending",
+   "desc": "What's trending on Simkl today, this week and this month.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "trending_today",
+     "Simkl Trending Today"
+    ],
+    [
+     "trending_week",
+     "Simkl Trending This Week"
+    ],
+    [
+     "trending_month",
+     "Simkl Trending This Month"
+    ],
+    [
+     "dvd",
+     "Simkl DVD"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/simkl",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "tautulli",
+   "off": [],
+   "title": "Popular on your server",
+   "desc": "What your own viewers watch most, from Tautulli.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "popular",
+     "Plex Popular"
+    ],
+    [
+     "watched",
+     "Plex Watched"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": "tautulli",
+   "docs": "chart/tautulli",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "tracearr",
+   "off": [],
+   "title": "Watch history",
+   "desc": "What your viewers watch, finish and rewatch, from Tracearr.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "popular",
+     "Tracearr Popular"
+    ],
+    [
+     "watched",
+     "Tracearr Watched"
+    ],
+    [
+     "trending",
+     "Tracearr Trending"
+    ],
+    [
+     "rewatched",
+     "Tracearr Rewatched"
+    ],
+    [
+     "completed",
+     "Tracearr Completed"
+    ],
+    [
+     "binged",
+     "Tracearr Binged"
+    ],
+    [
+     "transcoded",
+     "Tracearr Most Transcoded"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": "tracearr",
+   "docs": "chart/tracearr",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "anilist",
+   "off": [],
+   "title": "AniList charts",
+   "desc": "Popular, seasonal, top rated and trending anime.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "popular",
+     "AniList Popular"
+    ],
+    [
+     "season",
+     "AniList Season"
+    ],
+    [
+     "top",
+     "AniList Top Rated"
+    ],
+    [
+     "trending",
+     "AniList Trending"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/anilist",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "myanimelist",
+   "off": [],
+   "title": "MyAnimeList charts",
+   "desc": "Popular, favorite and top rated anime.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "favorited",
+     "MyAnimeList Favorited"
+    ],
+    [
+     "popular",
+     "MyAnimeList Popular"
+    ],
+    [
+     "season",
+     "MyAnimeList Season"
+    ],
+    [
+     "airing",
+     "MyAnimeList Top Airing"
+    ],
+    [
+     "top",
+     "MyAnimeList Top Rated"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": "mal",
+   "docs": "chart/myanimelist",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "other_chart",
+   "off": [],
+   "title": "Other critics' picks",
+   "desc": "Common Sense, Metacritic, Rotten Tomatoes and StevenLu picks.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "commonsense",
+     "Common Sense Selection"
+    ],
+    [
+     "metacritic",
+     "Metacritic Must See"
+    ],
+    [
+     "stevenlu",
+     "StevenLu's Popular Movies"
+    ],
+    [
+     "pirated",
+     "Top 10 Pirated Movies of the Week"
+    ]
+   ],
+   "vars": "chart-template-vars",
+   "needs": null,
+   "docs": "chart/other",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "separator_chart",
+   "off": [],
+   "title": "Chart divider",
+   "desc": "A labeled divider above the chart collections.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "separator-template-vars",
+   "needs": null,
+   "docs": "chart/separator",
+   "group": "Charts and lists"
+  },
+  {
+   "id": "franchise",
+   "off": [],
+   "title": "Franchises",
+   "desc": "One collection per series, such as James Bond or Toy Story.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "movie/franchise",
+   "group": "Themes and franchises"
+  },
+  {
+   "id": "universe",
+   "off": [],
+   "title": "Universes",
+   "desc": "Marvel, Star Wars, Wizarding World and other shared worlds.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "avp",
+     "Alien / Predator"
+    ],
+    [
+     "arrow",
+     "Arrowverse"
+    ],
+    [
+     "conjuring",
+     "Conjuring Universe"
+    ],
+    [
+     "dca",
+     "DC Animated Universe"
+    ],
+    [
+     "dceu",
+     "DC Extended Universe"
+    ],
+    [
+     "dcu",
+     "DC Universe"
+    ],
+    [
+     "fast",
+     "Fast & Furious"
+    ],
+    [
+     "marvel",
+     "In Association with Marvel"
+    ],
+    [
+     "mcu",
+     "Marvel Cinematic Universe"
+    ],
+    [
+     "middle",
+     "Middle Earth"
+    ],
+    [
+     "rocky",
+     "Rocky / Creed"
+    ],
+    [
+     "trek",
+     "Star Trek"
+    ],
+    [
+     "star",
+     "Star Wars Universe"
+    ],
+    [
+     "mummy",
+     "The Mummy Universe"
+    ],
+    [
+     "askew",
+     "View Askewverse"
+    ],
+    [
+     "wizard",
+     "Wizarding World"
+    ],
+    [
+     "xmen",
+     "X-Men Universe"
+    ]
+   ],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/universe",
+   "group": "Themes and franchises"
+  },
+  {
+   "id": "seasonal",
+   "off": [],
+   "title": "Holidays and seasons",
+   "desc": "Christmas, Halloween and more. Each shows up at its time of year.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "aapi",
+     "Asian American Pacific Islander Movies"
+    ],
+    [
+     "black_history",
+     "Black History Month Movies"
+    ],
+    [
+     "christmas",
+     "Christmas Movies"
+    ],
+    [
+     "disabilities",
+     "Disability Month Movies"
+    ],
+    [
+     "easter",
+     "Easter Movies"
+    ],
+    [
+     "father",
+     "Father's Day Movies"
+    ],
+    [
+     "halloween",
+     "Halloween Movies"
+    ],
+    [
+     "independence",
+     "Independence Day Movies"
+    ],
+    [
+     "labor",
+     "Labor Day Movies"
+    ],
+    [
+     "lgbtq",
+     "LGBTQ Month Movies"
+    ],
+    [
+     "memorial",
+     "Memorial Day Movies"
+    ],
+    [
+     "mother",
+     "Mother's Day Movies"
+    ],
+    [
+     "latinx",
+     "National Hispanic Heritage Movies"
+    ],
+    [
+     "years",
+     "New Year's Day Movies"
+    ],
+    [
+     "patrick",
+     "St. Patrick's Day Movies"
+    ],
+    [
+     "thanksgiving",
+     "Thanksgiving Movies"
+    ],
+    [
+     "valentine",
+     "Valentine's Day Movies"
+    ],
+    [
+     "veteran",
+     "Veteran's Day Movies"
+    ],
+    [
+     "women",
+     "Women's History Month Movies"
+    ]
+   ],
+   "vars": "seasonal-template-vars",
+   "needs": null,
+   "docs": "movie/seasonal",
+   "group": "Themes and franchises"
+  },
+  {
+   "id": "based",
+   "off": [],
+   "title": "Based on…",
+   "desc": "Titles based on books, comics, true stories or video games.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "books",
+     "Based on a Book"
+    ],
+    [
+     "comics",
+     "Based on a Comic"
+    ],
+    [
+     "true_story",
+     "Based on a True Story"
+    ],
+    [
+     "video_games",
+     "Based on a Video Game"
+    ]
+   ],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/based",
+   "group": "Themes and franchises"
+  },
+  {
+   "id": "genre",
+   "off": [],
+   "title": "Genres",
+   "desc": "One collection per genre, with near-duplicates merged.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "genre-template-vars",
+   "needs": null,
+   "docs": "both/genre",
+   "group": "Themes and franchises"
+  },
+  {
+   "id": "streaming",
+   "off": [],
+   "title": "Streaming services",
+   "desc": "Titles you own that are also on Netflix, Max, Disney+ and others.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "appletv",
+     "Apple TV Movies/Shows"
+    ],
+    [
+     "atresplayer",
+     "Atres Player Movies/Shows"
+    ],
+    [
+     "amc",
+     "AMC+ Movies/Shows"
+    ],
+    [
+     "bet",
+     "BET+ Movies/Shows"
+    ],
+    [
+     "channel4",
+     "Channel 4 Movies/Shows"
+    ],
+    [
+     "crave",
+     "Crave Movies/Shows"
+    ],
+    [
+     "crunchyroll",
+     "Crunchyroll Shows"
+    ],
+    [
+     "discovery",
+     "discovery+ Shows"
+    ],
+    [
+     "disney",
+     "Disney+ Movies/Shows"
+    ],
+    [
+     "filmin",
+     "Filmin Movies/Shows"
+    ],
+    [
+     "hayu",
+     "Hayu Shows"
+    ],
+    [
+     "hbomax",
+     "HBO Max Movies/Shows"
+    ],
+    [
+     "hulu",
+     "Hulu Movies/Shows"
+    ],
+    [
+     "itvx",
+     "ITVX Movies/Shows"
+    ],
+    [
+     "movistar",
+     "Movistar Plus+ Movies/Shows"
+    ],
+    [
+     "netflix",
+     "Netflix Movies/Shows"
+    ],
+    [
+     "now",
+     "NOW Movies/Shows"
+    ],
+    [
+     "paramount",
+     "Paramount+ Movies/Shows"
+    ],
+    [
+     "peacock",
+     "Peacock Movies/Shows"
+    ],
+    [
+     "amazon",
+     "Prime Video Movies/Shows"
+    ],
+    [
+     "tubi",
+     "Tubi Movies/Shows"
+    ],
+    [
+     "youtube",
+     "YouTube Movies/Shows"
+    ]
+   ],
+   "vars": "streaming-template-vars",
+   "needs": null,
+   "docs": "both/streaming",
+   "group": "Where it streams and who made it"
+  },
+  {
+   "id": "network",
+   "off": [],
+   "title": "TV networks",
+   "desc": "Shows grouped by the network that aired them.",
+   "types": [
+    "show"
+   ],
+   "keys": [],
+   "vars": "network-template-vars",
+   "needs": null,
+   "docs": "show/network",
+   "group": "Where it streams and who made it"
+  },
+  {
+   "id": "studio",
+   "off": [],
+   "title": "Studios",
+   "desc": "Titles grouped by the studio that made them.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/studio",
+   "group": "Where it streams and who made it"
+  },
+  {
+   "id": "actor",
+   "off": [],
+   "title": "Actors",
+   "desc": "The actors who appear most in your library.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "person-template-vars",
+   "needs": null,
+   "docs": "both/actor",
+   "group": "People"
+  },
+  {
+   "id": "director",
+   "off": [],
+   "title": "Directors",
+   "desc": "The directors who appear most in your library.",
+   "types": [
+    "movie"
+   ],
+   "keys": [],
+   "vars": "person-template-vars",
+   "needs": null,
+   "docs": "movie/director",
+   "group": "People"
+  },
+  {
+   "id": "producer",
+   "off": [],
+   "title": "Producers",
+   "desc": "The producers who appear most in your library.",
+   "types": [
+    "movie"
+   ],
+   "keys": [],
+   "vars": "person-template-vars",
+   "needs": null,
+   "docs": "movie/producer",
+   "group": "People"
+  },
+  {
+   "id": "writer",
+   "off": [],
+   "title": "Writers",
+   "desc": "The writers who appear most in your library.",
+   "types": [
+    "movie"
+   ],
+   "keys": [],
+   "vars": "person-template-vars",
+   "needs": null,
+   "docs": "movie/writer",
+   "group": "People"
+  },
+  {
+   "id": "year",
+   "off": [],
+   "title": "Best of each year",
+   "desc": "The best rated titles from each recent year.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "year-decade-template-vars",
+   "needs": null,
+   "docs": "both/year",
+   "group": "Time and place"
+  },
+  {
+   "id": "decade",
+   "off": [],
+   "title": "Best of each decade",
+   "desc": "The best rated titles from each decade.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "year-decade-template-vars",
+   "needs": null,
+   "docs": "movie/decade",
+   "group": "Time and place"
+  },
+  {
+   "id": "country",
+   "off": [],
+   "title": "Countries",
+   "desc": "Titles grouped by the country they come from.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "movie/country",
+   "group": "Time and place"
+  },
+  {
+   "id": "region",
+   "off": [],
+   "title": "World regions",
+   "desc": "Titles grouped by region, such as Nordic or Latin America.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "movie/region",
+   "group": "Time and place"
+  },
+  {
+   "id": "continent",
+   "off": [],
+   "title": "Continents",
+   "desc": "Titles grouped by the continent they come from.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "movie/continent",
+   "group": "Time and place"
+  },
+  {
+   "id": "resolution",
+   "off": [],
+   "title": "Resolution",
+   "desc": "4K, 1080p, 720p and so on.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/resolution",
+   "group": "Quality and languages"
+  },
+  {
+   "id": "aspect",
+   "off": [],
+   "title": "Aspect ratio",
+   "desc": "Widescreen, academy, IMAX and other picture shapes.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "1.33",
+     "1.33 - Academy Aperture"
+    ],
+    [
+     "1.65",
+     "1.65 - Early Widescreen"
+    ],
+    [
+     "1.66",
+     "1.66 - European Widescreen"
+    ],
+    [
+     "1.78",
+     "1.78 - Widescreen TV"
+    ],
+    [
+     "1.85",
+     "1.85 - American Widescreen"
+    ],
+    [
+     "2.2",
+     "2.2 - 70mm Frame"
+    ],
+    [
+     "2.35",
+     "2.35 - Anamorphic Projection"
+    ],
+    [
+     "2.77",
+     "2.77 - Cinerama"
+    ]
+   ],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/aspect",
+   "group": "Quality and languages"
+  },
+  {
+   "id": "audio_language",
+   "off": [],
+   "title": "Audio languages",
+   "desc": "Titles grouped by the audio languages you have.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "other",
+     "Other Audio"
+    ]
+   ],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/audio_language",
+   "group": "Quality and languages"
+  },
+  {
+   "id": "subtitle_language",
+   "off": [],
+   "title": "Subtitle languages",
+   "desc": "Titles grouped by the subtitles you have.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "other",
+     "Other Subtitles"
+    ]
+   ],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/subtitle_language",
+   "group": "Quality and languages"
+  },
+  {
+   "id": "oscars",
+   "off": [],
+   "title": "Academy Awards",
+   "desc": "Best Picture and Best Director winners, plus each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best_picture",
+     "Oscars Best Picture Winners"
+    ],
+    [
+     "best_director",
+     "Oscars Best Director Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/oscars",
+   "group": "Awards"
+  },
+  {
+   "id": "golden",
+   "off": [],
+   "title": "Golden Globes",
+   "desc": "Best Picture and Best Director winners, plus each year's winners.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "best_picture",
+     "Golden Globes Best Picture Winners"
+    ],
+    [
+     "best_director",
+     "Golden Globes Best Director Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/golden",
+   "group": "Awards"
+  },
+  {
+   "id": "emmy",
+   "off": [],
+   "title": "Emmys",
+   "desc": "Emmy winners, overall and by year.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "best",
+     "Emmys Best in Category Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/emmy",
+   "group": "Awards"
+  },
+  {
+   "id": "bafta",
+   "off": [],
+   "title": "BAFTAs",
+   "desc": "BAFTA best film winners, overall and by year.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best",
+     "BAFTA Best Films"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/bafta",
+   "group": "Awards"
+  },
+  {
+   "id": "cannes",
+   "off": [],
+   "title": "Cannes",
+   "desc": "Palme d'Or winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "palm",
+     "Cannes Golden Palm Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/cannes",
+   "group": "Awards"
+  },
+  {
+   "id": "sundance",
+   "off": [],
+   "title": "Sundance",
+   "desc": "Grand Jury winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "grand",
+     "Sundance Grand Jury Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/sundance",
+   "group": "Awards"
+  },
+  {
+   "id": "venice",
+   "off": [],
+   "title": "Venice",
+   "desc": "Golden Lion winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "golden",
+     "Venice Golden Lions"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/venice",
+   "group": "Awards"
+  },
+  {
+   "id": "berlinale",
+   "off": [],
+   "title": "Berlin",
+   "desc": "Golden Bear winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "golden",
+     "Berlinale Golden Bears"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/berlinale",
+   "group": "Awards"
+  },
+  {
+   "id": "tiff",
+   "off": [],
+   "title": "Toronto",
+   "desc": "People's Choice winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best",
+     "Toronto People's Choice Award Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/tiff",
+   "group": "Awards"
+  },
+  {
+   "id": "choice",
+   "off": [],
+   "title": "Critics' Choice",
+   "desc": "Best Picture winners and each year's winners.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "best",
+     "Critics Choice Best Picture Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/choice",
+   "group": "Awards"
+  },
+  {
+   "id": "spirit",
+   "off": [],
+   "title": "Independent Spirit",
+   "desc": "Best Feature winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best",
+     "Independent Spirit Best Feature Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/spirit",
+   "group": "Awards"
+  },
+  {
+   "id": "sag",
+   "off": [],
+   "title": "Screen Actors Guild",
+   "desc": "Award winners, overall and by year.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best",
+     "Screen Actors Guild Award Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/sag",
+   "group": "Awards"
+  },
+  {
+   "id": "pca",
+   "off": [],
+   "title": "People's Choice",
+   "desc": "Award winners, overall and by year.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "best",
+     "People's Choice Award Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/pca",
+   "group": "Awards"
+  },
+  {
+   "id": "cesar",
+   "off": [],
+   "title": "César Awards",
+   "desc": "Best Film winners and each year's winners.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "best",
+     "César Best Film Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/cesar",
+   "group": "Awards"
+  },
+  {
+   "id": "nfr",
+   "off": [],
+   "title": "National Film Registry",
+   "desc": "Films preserved by the US Library of Congress.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "all_time",
+     "National Film Registry All Time"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/nfr",
+   "group": "Awards"
+  },
+  {
+   "id": "razzie",
+   "off": [],
+   "title": "Razzies",
+   "desc": "Golden Raspberry winners: the worst of each year.",
+   "types": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "golden",
+     "Razzies Golden Raspberry Winners"
+    ]
+   ],
+   "vars": "award-template-vars",
+   "needs": null,
+   "docs": "award/razzie",
+   "group": "Awards"
+  },
+  {
+   "id": "separator_award",
+   "off": [],
+   "title": "Award divider",
+   "desc": "A labeled divider above the award collections.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "separator-template-vars",
+   "needs": null,
+   "docs": "award/separator",
+   "group": "Awards"
+  },
+  {
+   "id": "content_rating_us",
+   "off": [],
+   "title": "US age ratings",
+   "desc": "G, PG, PG-13, R, TV-14, TV-MA and so on.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "movie/content_rating_us",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_uk",
+   "off": [],
+   "title": "UK age ratings",
+   "desc": "U, PG, 12, 15 and 18.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "both/content_rating_uk",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_cs",
+   "off": [],
+   "title": "Common Sense ages",
+   "desc": "Grouped by Common Sense Media's age advice.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": "mdblist",
+   "docs": "both/content_rating_cs",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_au",
+   "off": [],
+   "title": "Australian age ratings",
+   "desc": "Grouped by Australian classification.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "both/content_rating_au",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_nz",
+   "off": [],
+   "title": "New Zealand age ratings",
+   "desc": "Grouped by New Zealand classification.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "both/content_rating_nz",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_de",
+   "off": [],
+   "title": "German age ratings",
+   "desc": "Grouped by FSK rating.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "both/content_rating_de",
+   "group": "Age ratings"
+  },
+  {
+   "id": "content_rating_mal",
+   "off": [],
+   "title": "MyAnimeList age ratings",
+   "desc": "Grouped by MyAnimeList rating.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "content-rating-template-vars",
+   "needs": null,
+   "docs": "both/content_rating_mal",
+   "group": "Age ratings"
+  },
+  {
+   "id": "collectionless",
+   "off": [],
+   "title": "Not in a collection",
+   "desc": "Keeps titles visible when Plex hides items that belong to collections.",
+   "types": [
+    "movie",
+    "show"
+   ],
+   "keys": [],
+   "vars": "simple-dynamic-template-vars",
+   "needs": null,
+   "docs": "both/collectionless",
+   "group": "Housekeeping"
+  }
+ ],
+ "overlays": [
+  {
+   "id": "resolution",
+   "title": "Resolution and edition",
+   "desc": "4K, HDR, Dolby Vision, plus editions such as IMAX or Director's Cut.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "4k_dvhdrplus",
+     "4K DV/HDR10+"
+    ],
+    [
+     "4k_dvhdr",
+     "4K DV/HDR"
+    ],
+    [
+     "4k_plus",
+     "4K HDR10+"
+    ],
+    [
+     "4k_dv",
+     "4K DV"
+    ],
+    [
+     "4k_hlg",
+     "4K HLG"
+    ],
+    [
+     "4k_hdr",
+     "4K HDR"
+    ],
+    [
+     "4k",
+     "4K"
+    ],
+    [
+     "1080p_dvhdrplus",
+     "1080p DV/HDR10+"
+    ],
+    [
+     "1080p_dvhdr",
+     "1080P DV/HDR"
+    ],
+    [
+     "1080p_plus",
+     "1080P HDR10+"
+    ],
+    [
+     "1080p_dv",
+     "1080P DV"
+    ],
+    [
+     "1080p_hlg",
+     "1080P HLG"
+    ],
+    [
+     "1080p_hdr",
+     "1080P HDR"
+    ],
+    [
+     "1080p",
+     "1080P"
+    ],
+    [
+     "720p_dvhdrplus",
+     "720P DV/HDR10+"
+    ],
+    [
+     "720p_dvhdr",
+     "720P DV/HDR"
+    ],
+    [
+     "720p_plus",
+     "720P HDR10+"
+    ],
+    [
+     "720p_dv",
+     "720P DV"
+    ],
+    [
+     "720p_hlg",
+     "720P HLG"
+    ],
+    [
+     "720p_hdr",
+     "720P HDR"
+    ],
+    [
+     "720p",
+     "720P"
+    ],
+    [
+     "576p_dvhdrplus",
+     "576P DV/HDR10+"
+    ],
+    [
+     "576p_dvhdr",
+     "576P DV/HDR"
+    ],
+    [
+     "576p_plus",
+     "576P HDR10+"
+    ],
+    [
+     "576p_dv",
+     "576P DV"
+    ],
+    [
+     "576p_hdr",
+     "576P HDR"
+    ],
+    [
+     "576p",
+     "576P"
+    ],
+    [
+     "480p_dvhdrplus",
+     "480P DV/HDR10+"
+    ],
+    [
+     "480p_dvhdr",
+     "480P DV/HDR"
+    ],
+    [
+     "480p_plus",
+     "480P HDR10+"
+    ],
+    [
+     "480p_dv",
+     "480P DV"
+    ],
+    [
+     "480p_hdr",
+     "480P HDR"
+    ],
+    [
+     "480p",
+     "480P"
+    ],
+    [
+     "dvhdrplus",
+     "DV/HDR10+"
+    ],
+    [
+     "dvhdr",
+     "DV/HDR"
+    ],
+    [
+     "plus",
+     "HDR10+"
+    ],
+    [
+     "dv",
+     "DV"
+    ],
+    [
+     "hlg",
+     "HLG"
+    ],
+    [
+     "hdr",
+     "HDR"
+    ],
+    [
+     "extended",
+     "Extended Edition"
+    ],
+    [
+     "uncut",
+     "Uncut Edition"
+    ],
+    [
+     "unrated",
+     "Unrated Edition"
+    ],
+    [
+     "special",
+     "Special Edition"
+    ],
+    [
+     "anniversary",
+     "Anniversary Edition"
+    ],
+    [
+     "collector",
+     "Collector's Edition"
+    ],
+    [
+     "diamond",
+     "Diamond Edition"
+    ],
+    [
+     "platinum",
+     "Platinum Edition"
+    ],
+    [
+     "directors",
+     "Director's Cut"
+    ],
+    [
+     "final",
+     "Final Cut"
+    ],
+    [
+     "international",
+     "International Cut"
+    ],
+    [
+     "theatrical",
+     "Theatrical Cut"
+    ],
+    [
+     "ultimate",
+     "Ultimate Cut"
+    ],
+    [
+     "alternate",
+     "Alternate Cut"
+    ],
+    [
+     "coda",
+     "Coda Cut"
+    ],
+    [
+     "enhanced",
+     "IMAX Enhanced"
+    ],
+    [
+     "imax",
+     "IMAX"
+    ],
+    [
+     "remastered",
+     "Remastered"
+    ],
+    [
+     "criterion",
+     "Criterion"
+    ],
+    [
+     "richarddonner",
+     "Richard Donner"
+    ],
+    [
+     "blackchrome",
+     "Black and Chrome"
+    ],
+    [
+     "definitive",
+     "Definitive"
+    ],
+    [
+     "openmatte",
+     "Open Matte"
+    ],
+    [
+     "ulysses",
+     "Ulysses"
+    ],
+    [
+     "producers",
+     "Producer's Cut"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "top",
+    "vo": 15,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/resolution"
+  },
+  {
+   "id": "audio_codec",
+   "title": "Audio format",
+   "desc": "Dolby Atmos, DTS-X, TrueHD and so on.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "truehd_atmos",
+     "Dolby TrueHD Atmos"
+    ],
+    [
+     "dtsx",
+     "DTS-X"
+    ],
+    [
+     "plus_atmos",
+     "Dolby Digital+ / E-AC3"
+    ],
+    [
+     "dolby_atmos",
+     "Dolby Atmos"
+    ],
+    [
+     "truehd",
+     "Dolby TrueHD"
+    ],
+    [
+     "ma",
+     "DTS-HD-MA"
+    ],
+    [
+     "flac",
+     "FLAC"
+    ],
+    [
+     "pcm",
+     "PCM"
+    ],
+    [
+     "hra",
+     "DTS-HD-HRA"
+    ],
+    [
+     "plus",
+     "Dolby Digital+"
+    ],
+    [
+     "dtses",
+     "DTS-ES"
+    ],
+    [
+     "dts",
+     "DTS"
+    ],
+    [
+     "digital",
+     "Dolby Digital"
+    ],
+    [
+     "aac",
+     "AAC"
+    ],
+    [
+     "mp3",
+     "MP3"
+    ],
+    [
+     "opus",
+     "Opus"
+    ]
+   ],
+   "pos": {
+    "ha": "center",
+    "ho": 0,
+    "va": "top",
+    "vo": 15,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/audio_codec"
+  },
+  {
+   "id": "ratings",
+   "title": "Ratings",
+   "desc": "Up to three scores from IMDb, Rotten Tomatoes, TMDb and others.",
+   "levels": [
+    "movie",
+    "show",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "left",
+    "ho": 30,
+    "va": "center",
+    "vo": 0,
+    "w": 160,
+    "h": 160
+   },
+   "needs": null,
+   "docs": "overlays/ratings"
+  },
+  {
+   "id": "ribbon",
+   "title": "Award ribbon",
+   "desc": "A corner ribbon for award winners and top-list titles.",
+   "levels": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "oscars",
+     "Oscars Best Picture"
+    ],
+    [
+     "oscars_director",
+     "Oscars Best Director"
+    ],
+    [
+     "golden",
+     "Golden Globe Winner"
+    ],
+    [
+     "golden_director",
+     "Golden Globe Director"
+    ],
+    [
+     "bafta",
+     "BAFTA Winner"
+    ],
+    [
+     "cannes",
+     "Cannes Winner"
+    ],
+    [
+     "berlinale",
+     "Berlinale Winner"
+    ],
+    [
+     "venice",
+     "Venice Winner"
+    ],
+    [
+     "sundance",
+     "Sundance Winner"
+    ],
+    [
+     "emmys",
+     "Emmys Winner"
+    ],
+    [
+     "choice",
+     "Critic's Choice Winner"
+    ],
+    [
+     "spirit",
+     "Independent Spirit Award Winner"
+    ],
+    [
+     "cesar",
+     "César Winner"
+    ],
+    [
+     "imdb",
+     "IMDb Top 250"
+    ],
+    [
+     "letterboxd",
+     "Letterboxd Top 500"
+    ],
+    [
+     "rottenverified",
+     "Rotten Tomatoes Verified Hot"
+    ],
+    [
+     "rotten",
+     "Rotten Tomatoes Certified Fresh"
+    ],
+    [
+     "metacritic",
+     "Metacritic Must See"
+    ],
+    [
+     "common",
+     "Common Sense Selection"
+    ],
+    [
+     "razzie",
+     "Razzies Winner"
+    ]
+   ],
+   "pos": {
+    "ha": "right",
+    "ho": 0,
+    "va": "bottom",
+    "vo": 0,
+    "w": null,
+    "h": null
+   },
+   "needs": null,
+   "docs": "overlays/ribbon"
+  },
+  {
+   "id": "video_format",
+   "title": "Source quality",
+   "desc": "Remux, Blu-ray, WEB, HDTV or DVD, read from the file name.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "remux",
+     "REMUX"
+    ],
+    [
+     "bluray",
+     "BLU-RAY"
+    ],
+    [
+     "web",
+     "WEB"
+    ],
+    [
+     "hdtv",
+     "HDTV"
+    ],
+    [
+     "dvd",
+     "DVD"
+    ],
+    [
+     "sdtv",
+     "SDTV"
+    ],
+    [
+     "telesync",
+     "TELESYNC"
+    ],
+    [
+     "cam",
+     "CAM"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 30,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/video_format"
+  },
+  {
+   "id": "streaming",
+   "title": "Streaming service",
+   "desc": "The logo of a service that also has the title.",
+   "levels": [
+    "movie",
+    "show"
+   ],
+   "keys": [
+    [
+     "netflix",
+     "Netflix"
+    ],
+    [
+     "amazon",
+     "Prime Video"
+    ],
+    [
+     "disney",
+     "Disney+"
+    ],
+    [
+     "hbomax",
+     "HBO Max"
+    ],
+    [
+     "crunchyroll",
+     "Crunchyroll"
+    ],
+    [
+     "movistar",
+     "Movistar Plus+"
+    ],
+    [
+     "atresplayer",
+     "Atres Player"
+    ],
+    [
+     "youtube",
+     "YouTube"
+    ],
+    [
+     "hulu",
+     "Hulu"
+    ],
+    [
+     "paramount",
+     "Paramount+"
+    ],
+    [
+     "amc",
+     "AMC+"
+    ],
+    [
+     "appletv",
+     "AppleTV"
+    ],
+    [
+     "peacock",
+     "Peacock"
+    ],
+    [
+     "discovery",
+     "discovery+"
+    ],
+    [
+     "crave",
+     "Crave"
+    ],
+    [
+     "now",
+     "NOW"
+    ],
+    [
+     "channel4",
+     "Channel 4"
+    ],
+    [
+     "itvx",
+     "ITVX"
+    ],
+    [
+     "bet",
+     "BET+"
+    ],
+    [
+     "hayu",
+     "hayu"
+    ],
+    [
+     "tubi",
+     "tubi"
+    ],
+    [
+     "filmin",
+     "filmin"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 390,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/streaming"
+  },
+  {
+   "id": "runtimes",
+   "title": "Runtime",
+   "desc": "How long the movie or episode is.",
+   "levels": [
+    "movie",
+    "show",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "right",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 30,
+    "w": 600,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/runtimes"
+  },
+  {
+   "id": "mediastinger",
+   "title": "After-credits scene",
+   "desc": "Marks movies with a scene during or after the credits.",
+   "levels": [
+    "movie"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "right",
+    "ho": 200,
+    "va": "top",
+    "vo": 215,
+    "w": 105,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/mediastinger"
+  },
+  {
+   "id": "status",
+   "title": "Show status",
+   "desc": "Airing, returning, canceled or ended.",
+   "levels": [
+    "show"
+   ],
+   "keys": [
+    [
+     "airing",
+     "AIRING"
+    ],
+    [
+     "returning",
+     "RETURNING"
+    ],
+    [
+     "canceled",
+     "CANCELED"
+    ],
+    [
+     "ended",
+     "ENDED"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "top",
+    "vo": 330,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/status"
+  },
+  {
+   "id": "network",
+   "title": "Network logo",
+   "desc": "The network that airs the show.",
+   "levels": [
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 510,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/network"
+  },
+  {
+   "id": "studio",
+   "title": "Studio logo",
+   "desc": "The studio that made it.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 150,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/studio"
+  },
+  {
+   "id": "aspect",
+   "title": "Aspect ratio",
+   "desc": "The shape of the picture, such as 2.35.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "1.33",
+     "1.33"
+    ],
+    [
+     "1.65",
+     "1.65"
+    ],
+    [
+     "1.66",
+     "1.66"
+    ],
+    [
+     "1.78",
+     "1.78"
+    ],
+    [
+     "1.85",
+     "1.85"
+    ],
+    [
+     "2.2",
+     "2.2"
+    ],
+    [
+     "2.35",
+     "2.35"
+    ],
+    [
+     "2.77",
+     "2.77"
+    ]
+   ],
+   "pos": {
+    "ha": "center",
+    "ho": 0,
+    "va": "bottom",
+    "vo": 150,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/aspect"
+  },
+  {
+   "id": "language_count",
+   "title": "Dual or multi audio",
+   "desc": "Marks titles with two or more audio languages.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "dual",
+     "Dual"
+    ],
+    [
+     "multi",
+     "Multi"
+    ]
+   ],
+   "pos": {
+    "ha": "center",
+    "ho": 0,
+    "va": "bottom",
+    "vo": 30,
+    "w": 188,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/language_count"
+  },
+  {
+   "id": "languages",
+   "title": "Language flags",
+   "desc": "A flag for each audio or subtitle language.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "en",
+     "English"
+    ],
+    [
+     "de",
+     "German"
+    ],
+    [
+     "fr",
+     "French"
+    ],
+    [
+     "es",
+     "Spanish"
+    ],
+    [
+     "pt",
+     "Portuguese"
+    ],
+    [
+     "ja",
+     "Japanese"
+    ],
+    [
+     "ko",
+     "Korean"
+    ],
+    [
+     "zh",
+     "Chinese"
+    ],
+    [
+     "da",
+     "Danish"
+    ],
+    [
+     "ru",
+     "Russian"
+    ],
+    [
+     "it",
+     "Italian"
+    ],
+    [
+     "hi",
+     "Hindi"
+    ],
+    [
+     "te",
+     "Telugu"
+    ],
+    [
+     "fa",
+     "Farsi"
+    ],
+    [
+     "th",
+     "Thai"
+    ],
+    [
+     "nl",
+     "Dutch"
+    ],
+    [
+     "no",
+     "Norwegian"
+    ],
+    [
+     "is",
+     "Icelandic"
+    ],
+    [
+     "sv",
+     "Swedish"
+    ],
+    [
+     "tr",
+     "Turkish"
+    ],
+    [
+     "pl",
+     "Polish"
+    ],
+    [
+     "cs",
+     "Czech"
+    ],
+    [
+     "uk",
+     "Ukrainian"
+    ],
+    [
+     "hu",
+     "Hungarian"
+    ],
+    [
+     "ar",
+     "Arabic"
+    ],
+    [
+     "bg",
+     "Bulgarian"
+    ],
+    [
+     "bn",
+     "Bengali"
+    ],
+    [
+     "bs",
+     "Bosnian"
+    ],
+    [
+     "ca",
+     "Catalan"
+    ],
+    [
+     "cy",
+     "Welsh"
+    ],
+    [
+     "el",
+     "Greek"
+    ],
+    [
+     "et",
+     "Estonian"
+    ],
+    [
+     "eu",
+     "Basque"
+    ],
+    [
+     "fi",
+     "Finnish"
+    ],
+    [
+     "tl",
+     "Tagalog"
+    ],
+    [
+     "fil",
+     "Filipino"
+    ],
+    [
+     "gl",
+     "Galician"
+    ],
+    [
+     "he",
+     "Hebrew"
+    ],
+    [
+     "hr",
+     "Croatian"
+    ],
+    [
+     "id",
+     "Indonesian"
+    ],
+    [
+     "ka",
+     "Georgian"
+    ],
+    [
+     "kk",
+     "Kazakh"
+    ],
+    [
+     "kn",
+     "Kannada"
+    ],
+    [
+     "la",
+     "Latin"
+    ],
+    [
+     "lt",
+     "Lithuanian"
+    ],
+    [
+     "lv",
+     "Latvian"
+    ],
+    [
+     "mk",
+     "Macedonian"
+    ],
+    [
+     "ml",
+     "Malayalam"
+    ],
+    [
+     "mr",
+     "Marathi"
+    ],
+    [
+     "ms",
+     "Malay"
+    ],
+    [
+     "nb",
+     "Norwegian Nokmål"
+    ],
+    [
+     "nn",
+     "Norwegian Nynorsk"
+    ],
+    [
+     "pa",
+     "Punjabi"
+    ],
+    [
+     "ro",
+     "Romanian"
+    ],
+    [
+     "sk",
+     "Slovak"
+    ],
+    [
+     "sl",
+     "Slovenian"
+    ],
+    [
+     "sq",
+     "Albanian"
+    ],
+    [
+     "sr",
+     "Serbian"
+    ],
+    [
+     "so",
+     "Somali"
+    ],
+    [
+     "sw",
+     "Swahili"
+    ],
+    [
+     "ta",
+     "Tamil"
+    ],
+    [
+     "ur",
+     "Urdu"
+    ],
+    [
+     "vi",
+     "Vietnamese"
+    ],
+    [
+     "bm",
+     "Bambara"
+    ],
+    [
+     "ln",
+     "Lingala"
+    ],
+    [
+     "wo",
+     "Wolof"
+    ],
+    [
+     "myn",
+     "Mayan"
+    ],
+    [
+     "iu",
+     "Inuktitut"
+    ],
+    [
+     "rom",
+     "Romani"
+    ],
+    [
+     "am",
+     "Amharic"
+    ],
+    [
+     "su",
+     "Sundanese"
+    ],
+    [
+     "zu",
+     "Zulu"
+    ],
+    [
+     "lb",
+     "Luxembourgish"
+    ],
+    [
+     "mos",
+     "Mossi"
+    ],
+    [
+     "af",
+     "Afrikaans"
+    ],
+    [
+     "mn",
+     "Mongolian"
+    ],
+    [
+     "kh",
+     "Khmer"
+    ],
+    [
+     "li",
+     "Limburgish"
+    ],
+    [
+     "ga",
+     "Irish"
+    ],
+    [
+     "ay",
+     "Aymara"
+    ],
+    [
+     "lo",
+     "Lao"
+    ],
+    [
+     "si",
+     "Sinhala"
+    ],
+    [
+     "hy",
+     "Armenian"
+    ],
+    [
+     "st",
+     "Southern Soho"
+    ],
+    [
+     "dz",
+     "Dzongkha"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "top",
+    "vo": 15,
+    "w": 190,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/languages"
+  },
+  {
+   "id": "versions",
+   "title": "Multiple versions",
+   "desc": "Marks titles you have more than one copy of.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "right",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 335,
+    "w": 105,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/versions"
+  },
+  {
+   "id": "direct_play",
+   "title": "Direct play only",
+   "desc": "Marks titles your server won't transcode.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "center",
+    "ho": 0,
+    "va": "bottom",
+    "vo": 150,
+    "w": 305,
+    "h": 170
+   },
+   "needs": null,
+   "docs": "overlays/direct_play"
+  },
+  {
+   "id": "episode_info",
+   "title": "Episode number",
+   "desc": "Season and episode number on episode cards.",
+   "levels": [
+    "episode"
+   ],
+   "keys": [],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/episode_info"
+  },
+  {
+   "id": "commonsense",
+   "title": "Common Sense age",
+   "desc": "Common Sense Media's age advice.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "1",
+     "1+"
+    ],
+    [
+     "2",
+     "2+"
+    ],
+    [
+     "3",
+     "3+"
+    ],
+    [
+     "4",
+     "4+"
+    ],
+    [
+     "5",
+     "5+"
+    ],
+    [
+     "6",
+     "6+"
+    ],
+    [
+     "7",
+     "7+"
+    ],
+    [
+     "8",
+     "8+"
+    ],
+    [
+     "9",
+     "9+"
+    ],
+    [
+     "10",
+     "10+"
+    ],
+    [
+     "11",
+     "11+"
+    ],
+    [
+     "12",
+     "12+"
+    ],
+    [
+     "13",
+     "13+"
+    ],
+    [
+     "14",
+     "14+"
+    ],
+    [
+     "15",
+     "15+"
+    ],
+    [
+     "16",
+     "16+"
+    ],
+    [
+     "17",
+     "17+"
+    ],
+    [
+     "18",
+     "18+"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": "mdblist",
+   "docs": "overlays/commonsense"
+  },
+  {
+   "id": "content_rating_us_movie",
+   "title": "US movie rating",
+   "desc": "G, PG, PG-13, R and so on.",
+   "levels": [
+    "movie"
+   ],
+   "keys": [
+    [
+     "g",
+     "G"
+    ],
+    [
+     "pg",
+     "PG"
+    ],
+    [
+     "pg-13",
+     "PG-13"
+    ],
+    [
+     "r",
+     "R"
+    ],
+    [
+     "nc-17",
+     "NC-17"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_us_movie"
+  },
+  {
+   "id": "content_rating_us_show",
+   "title": "US TV rating",
+   "desc": "TV-G, TV-14, TV-MA and so on.",
+   "levels": [
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "tv-g",
+     "TV-G"
+    ],
+    [
+     "tv-y",
+     "TV-Y"
+    ],
+    [
+     "tv-pg",
+     "TV-PG"
+    ],
+    [
+     "tv-14",
+     "TV-14"
+    ],
+    [
+     "tv-ma",
+     "TV-MA"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_us_show"
+  },
+  {
+   "id": "content_rating_uk",
+   "title": "UK age rating",
+   "desc": "The BBFC rating.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "u",
+     "U"
+    ],
+    [
+     "pg",
+     "PG"
+    ],
+    [
+     "12",
+     "12"
+    ],
+    [
+     "12a",
+     "12a"
+    ],
+    [
+     "15",
+     "15"
+    ],
+    [
+     "18",
+     "18"
+    ],
+    [
+     "r18",
+     "R18"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_uk"
+  },
+  {
+   "id": "content_rating_au",
+   "title": "Australian age rating",
+   "desc": "The Australian classification.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "g",
+     "G"
+    ],
+    [
+     "pg",
+     "PG"
+    ],
+    [
+     "m",
+     "M"
+    ],
+    [
+     "ma",
+     "MA15+"
+    ],
+    [
+     "r",
+     "R18+"
+    ],
+    [
+     "x",
+     "X18+"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_au"
+  },
+  {
+   "id": "content_rating_nz",
+   "title": "New Zealand age rating",
+   "desc": "The New Zealand classification.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "g",
+     "G"
+    ],
+    [
+     "pg",
+     "PG"
+    ],
+    [
+     "m",
+     "M"
+    ],
+    [
+     "r13",
+     "R13"
+    ],
+    [
+     "rp13",
+     "RP13"
+    ],
+    [
+     "r15",
+     "R15"
+    ],
+    [
+     "r16",
+     "R16"
+    ],
+    [
+     "rp16",
+     "RP16"
+    ],
+    [
+     "R18",
+     "R18"
+    ],
+    [
+     "rp18",
+     "RP18"
+    ],
+    [
+     "r",
+     "R"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_nz"
+  },
+  {
+   "id": "content_rating_de",
+   "title": "German age rating",
+   "desc": "The FSK rating.",
+   "levels": [
+    "movie",
+    "show",
+    "season",
+    "episode"
+   ],
+   "keys": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "6",
+     "6"
+    ],
+    [
+     "12",
+     "12"
+    ],
+    [
+     "16",
+     "16"
+    ],
+    [
+     "18",
+     "18"
+    ],
+    [
+     "bpjm",
+     "BPjM"
+    ],
+    [
+     "nr",
+     "NR"
+    ]
+   ],
+   "pos": {
+    "ha": "left",
+    "ho": 15,
+    "va": "bottom",
+    "vo": 270,
+    "w": 305,
+    "h": 105
+   },
+   "needs": null,
+   "docs": "overlays/content_rating_de"
+  }
+ ],
+ "playlists": [
+  [
+   "avp",
+   "Alien & Predator (Timeline Order)"
+  ],
+  [
+   "arrow",
+   "Arrowverse (Timeline Order)"
+  ],
+  [
+   "babylon",
+   "Babylon 5 (Timeline Order)"
+  ],
+  [
+   "bsg",
+   "Battlestar Galactica (Reboot) (Proper Viewing Order)"
+  ],
+  [
+   "bsgto",
+   "Battlestar Galactica (Reboot) (Timeline Order)"
+  ],
+  [
+   "dcau",
+   "DC Animated Universe (Timeline Order)"
+  ],
+  [
+   "dragonball",
+   "Dragon Ball (Timeline Order)"
+  ],
+  [
+   "mcu",
+   "Marvel Cinematic Universe (Timeline Order)"
+  ],
+  [
+   "jrrt",
+   "Middle-Earth (Timeline Order)"
+  ],
+  [
+   "gundam",
+   "Mobile Suit Gundam (Timeline Order)"
+  ],
+  [
+   "pokemon",
+   "Pokémon (Timeline Order)"
+  ],
+  [
+   "startrek",
+   "Star Trek (Timeline Order)"
+  ],
+  [
+   "starwars",
+   "Star Wars (Timeline Order)"
+  ],
+  [
+   "clonewars",
+   "Star Wars The Clone Wars (Timeline Order)"
+  ],
+  [
+   "stargate",
+   "Stargate (Timeline Order)"
+  ],
+  [
+   "sao",
+   "Sword Art Online (Timeline Order)"
+  ],
+  [
+   "wdu",
+   "The Walking Dead Universe (Timeline Order)"
+  ],
+  [
+   "xmen",
+   "X-Men (Timeline Order)"
+  ]
+ ],
+ "builders": {
+  "anidb_id": {
+   "service": "AniDB",
+   "desc": "Finds the anime specified by the AniDB ID.",
+   "movies": true,
+   "shows": true
+  },
+  "anidb_popular": {
+   "service": "AniDB",
+   "desc": "Finds every anime in AniDB's Popular Anime list.",
+   "movies": true,
+   "shows": true
+  },
+  "anidb_relation": {
+   "service": "AniDB",
+   "desc": "Finds all anime in the relation graph of the specified AniDB ID.",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_id": {
+   "service": "AniList",
+   "desc": "Finds the anime specified by the AniList ID",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_popular": {
+   "service": "AniList",
+   "desc": "Finds every anime in AniList's Popular Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_relations": {
+   "service": "AniList",
+   "desc": "Finds the anime specified by the AniList ID and every relation in its relation tree except Character and Other relations",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_search": {
+   "service": "AniList",
+   "desc": "Finds the anime specified by the AniList search parameters provided",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_studio": {
+   "service": "AniList",
+   "desc": "Finds all anime specified by the AniList Studio ID",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_top_rated": {
+   "service": "AniList",
+   "desc": "Finds every anime in AniList's Top Rated Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_trending": {
+   "service": "AniList",
+   "desc": "Finds every anime in AniList's Trending Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "anilist_userlist": {
+   "service": "AniList",
+   "desc": "Finds the anime in AniList User's Anime list the options are detailed below",
+   "movies": true,
+   "shows": true
+  },
+  "icheckmovies_list": {
+   "service": "ICheckMovies",
+   "desc": "Finds every movie in the ICheckMovies List",
+   "movies": true,
+   "shows": false
+  },
+  "imdb_award": {
+   "service": "IMDb",
+   "desc": "Gets every movie/show in an IMDb Event.",
+   "movies": true,
+   "shows": true
+  },
+  "imdb_chart": {
+   "service": "IMDb",
+   "desc": "Gets every movie/show in an IMDb Chart like IMDb Top 250 Movies.",
+   "movies": true,
+   "shows": true
+  },
+  "imdb_id": {
+   "service": "IMDb",
+   "desc": "Gets the movie/show specified.",
+   "movies": true,
+   "shows": true
+  },
+  "imdb_list": {
+   "service": "IMDb",
+   "desc": "Gets every movie/show in an IMDb List",
+   "movies": true,
+   "shows": true
+  },
+  "imdb_search": {
+   "service": "IMDb",
+   "desc": "Gets every movie/show in an IMDb Search. Can also be used for Keyword searches.",
+   "movies": true,
+   "shows": true
+  },
+  "imdb_watchlist": {
+   "service": "IMDb",
+   "desc": "Gets every movie/show in an IMDb User's Watchlist.",
+   "movies": true,
+   "shows": true
+  },
+  "letterboxd_list": {
+   "service": "Letterboxd",
+   "desc": "Finds every movie in the Letterboxd List",
+   "movies": true,
+   "shows": false
+  },
+  "mdblist_list": {
+   "service": "MDBList",
+   "desc": "Gets every movie/show in a MDBList List.",
+   "movies": true,
+   "shows": true
+  },
+  "mdblist_list_details": {
+   "service": "MDBList",
+   "desc": "Gets every movie/show in a MDBList List and uses the list's description as the collection summary.",
+   "movies": true,
+   "shows": true
+  },
+  "mdblist_watchlist": {
+   "service": "MDBList",
+   "desc": "Gets every movie/show in an MDBList user's watchlist.",
+   "movies": true,
+   "shows": true
+  },
+  "mdblist_userlist": {
+   "service": "MDBList",
+   "desc": "Gets every movie/show in the MDBList user's watchlist, watched history, collection, ratings, or dropped shows.",
+   "movies": true,
+   "shows": true
+  },
+  "mdblist_streaming": {
+   "service": "MDBList",
+   "desc": "Gets the JustWatch streaming chart from MDBList.",
+   "movies": true,
+   "shows": true
+  },
+  "mal_airing": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Airing Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_all": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top All Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_favorite": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Most Favorited Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_id": {
+   "service": "MyAnimeList",
+   "desc": "Finds the anime specified by the MyAnimeList ID",
+   "movies": true,
+   "shows": true
+  },
+  "mal_movie": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Anime Movies list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_ova": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Anime OVA Series list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_popular": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Most Popular Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_search": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in a MyAnimeList Search list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_season": {
+   "service": "MyAnimeList",
+   "desc": "Finds anime in MyAnimeList's Seasonal Anime list the options are detailed below",
+   "movies": true,
+   "shows": true
+  },
+  "mal_special": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Anime Specials list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_suggested": {
+   "service": "MyAnimeList",
+   "desc": "Finds the suggested anime in by MyAnimeList for the authorized user",
+   "movies": true,
+   "shows": true
+  },
+  "mal_tv": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Anime TV Series list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_upcoming": {
+   "service": "MyAnimeList",
+   "desc": "Finds every anime in MyAnimeList's Top Upcoming Anime list",
+   "movies": true,
+   "shows": true
+  },
+  "mal_userlist": {
+   "service": "MyAnimeList",
+   "desc": "Finds anime in MyAnimeList User's Anime list the options are detailed below",
+   "movies": true,
+   "shows": true
+  },
+  "library_all": {
+   "service": "Plex",
+   "desc": "Gets every movie/show in your library. Useful with Filters",
+   "movies": true,
+   "shows": true
+  },
+  "plex_collectionless": {
+   "service": "Plex",
+   "desc": "Gets every movie/show that is not in a collection",
+   "movies": true,
+   "shows": true
+  },
+  "plex_id": {
+   "service": "Plex",
+   "desc": "Gets items using Plex metadata IDs or full Plex GUIDs.",
+   "movies": true,
+   "shows": true
+  },
+  "library_pilots": {
+   "service": "Plex",
+   "desc": "Gets the first episode of every show in your server library",
+   "movies": false,
+   "shows": true
+  },
+  "plex_rating_key": {
+   "service": "Plex",
+   "desc": "Gets items using numeric Plex rating keys.",
+   "movies": true,
+   "shows": true
+  },
+  "library_search": {
+   "service": "Plex",
+   "desc": "Gets every movie/show based on the search parameters provided",
+   "movies": true,
+   "shows": true
+  },
+  "server_watchlist": {
+   "service": "Plex",
+   "desc": "Gets the native server watchlist on Plex or Silo.",
+   "movies": true,
+   "shows": true
+  },
+  "radarr_all": {
+   "service": "Radarr",
+   "desc": "Gets all Movies in Radarr.",
+   "movies": true,
+   "shows": false
+  },
+  "radarr_taglist": {
+   "service": "Radarr",
+   "desc": "Gets Movies from Radarr based on their tags.",
+   "movies": true,
+   "shows": false
+  },
+  "seerr_requests": {
+   "service": "Seerr",
+   "desc": "Gets Movies or Shows from Seerr requests that are already in this library.",
+   "movies": true,
+   "shows": true
+  },
+  "sonarr_all": {
+   "service": "Sonarr",
+   "desc": "Gets all Series in Sonarr.",
+   "movies": false,
+   "shows": true
+  },
+  "sonarr_taglist": {
+   "service": "Sonarr",
+   "desc": "Gets Series from Sonarr based on their tags.",
+   "movies": false,
+   "shows": true
+  },
+  "stevenlu_popular": {
+   "service": "StevenLu",
+   "desc": "Finds every movie on StevenLu's Popular Movies List.",
+   "movies": true,
+   "shows": false
+  },
+  "tautulli_popular": {
+   "service": "Tautulli",
+   "desc": "Gets the Tautulli Most Popular List",
+   "movies": true,
+   "shows": true
+  },
+  "tautulli_top": {
+   "service": "Tautulli",
+   "desc": "Gets the Tautulli Top List",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_popular": {
+   "service": "Tracearr",
+   "desc": "Gets items watched by the most unique Tracearr users",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_watched": {
+   "service": "Tracearr",
+   "desc": "Gets items with the most completed Tracearr sessions",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_watched_media": {
+   "service": "Tracearr",
+   "desc": "Gets the distinct set of watched or partially watched Tracearr media",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_trending": {
+   "service": "Tracearr",
+   "desc": "Gets the most active items from recent Tracearr watch history",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_rewatched": {
+   "service": "Tracearr",
+   "desc": "Gets items repeatedly played by the same Tracearr user",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_completed": {
+   "service": "Tracearr",
+   "desc": "Gets the most recently completed items from the Tracearr watch history",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_binged": {
+   "service": "Tracearr",
+   "desc": "Gets shows ranked by distinct completed episodes watched by one Tracearr user",
+   "movies": false,
+   "shows": true
+  },
+  "tracearr_transcoded": {
+   "service": "Tracearr",
+   "desc": "Gets items with the most Tracearr sessions requiring transcoding",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_watch_time": {
+   "service": "Tracearr",
+   "desc": "Gets items ranked by total Tracearr watch time",
+   "movies": true,
+   "shows": true
+  },
+  "tracearr_in_progress": {
+   "service": "Tracearr",
+   "desc": "Gets a Tracearr user's unfinished movies and exact episodes",
+   "movies": false,
+   "shows": false
+  },
+  "tracearr_history": {
+   "service": "Tracearr",
+   "desc": "Gets the Tracearr watch history items",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_actor": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb Person's Actor Credits",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_airing_today": {
+   "service": "TMDb",
+   "desc": "Finds the shows in TMDb's Airing Today Shows list",
+   "movies": false,
+   "shows": true
+  },
+  "tmdb_collection": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb collection",
+   "movies": true,
+   "shows": false
+  },
+  "tmdb_company": {
+   "service": "TMDb",
+   "desc": "Finds every item from the TMDb company's movie/show list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_crew": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb Person's Crew Credits",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_director": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb Person's Director Credits",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_discover": {
+   "service": "TMDb",
+   "desc": "Uses TMDb's Discover Search to find every movie/show based on the movie search parameters or show search parameters provided",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_keyword": {
+   "service": "TMDb",
+   "desc": "Finds every item from the TMDb keyword's movie/show list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_list": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb List",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_movie": {
+   "service": "TMDb",
+   "desc": "Finds the movie specified",
+   "movies": true,
+   "shows": false
+  },
+  "tmdb_network": {
+   "service": "TMDb",
+   "desc": "Finds every item from the TMDb network's show list",
+   "movies": false,
+   "shows": true
+  },
+  "tmdb_now_playing": {
+   "service": "TMDb",
+   "desc": "Finds the movies in TMDb's Now Playing list",
+   "movies": true,
+   "shows": false
+  },
+  "tmdb_on_the_air": {
+   "service": "TMDb",
+   "desc": "Finds the shows in TMDb's On TV Shows list",
+   "movies": false,
+   "shows": true
+  },
+  "tmdb_popular": {
+   "service": "TMDb",
+   "desc": "Finds the movies/shows in TMDb's Popular Movies/Popular Shows list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_producer": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb Person's Producer Credits",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_show": {
+   "service": "TMDb",
+   "desc": "Finds the show specified",
+   "movies": false,
+   "shows": true
+  },
+  "tmdb_top_rated": {
+   "service": "TMDb",
+   "desc": "Finds the movies/shows in TMDb's Top Rated Movies/Top Rated Shows list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_trending_daily": {
+   "service": "TMDb",
+   "desc": "Finds the movies/shows in TMDb's Trending Daily list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_trending_weekly": {
+   "service": "TMDb",
+   "desc": "Finds the movies/shows in TMDb's Trending Weekly list",
+   "movies": true,
+   "shows": true
+  },
+  "tmdb_upcoming": {
+   "service": "TMDb",
+   "desc": "Finds the movies in TMDb's Upcoming Movies list",
+   "movies": true,
+   "shows": false
+  },
+  "tmdb_writer": {
+   "service": "TMDb",
+   "desc": "Finds every item in the TMDb Person's Writer Credits",
+   "movies": true,
+   "shows": true
+  },
+  "tvdb_list": {
+   "service": "TVDb",
+   "desc": "Finds every item in a TVDb List or TVDb UserList",
+   "movies": true,
+   "shows": true
+  },
+  "tvdb_movie": {
+   "service": "TVDb",
+   "desc": "Finds the movie specified",
+   "movies": true,
+   "shows": false
+  },
+  "tvdb_show": {
+   "service": "TVDb",
+   "desc": "Finds the series specified",
+   "movies": false,
+   "shows": true
+  }
+ }
+}

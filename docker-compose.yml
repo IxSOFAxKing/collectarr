@@ -1,0 +1,29 @@
+# Kometa and its setup screen, side by side. They share one config folder.
+#   docker compose pull && docker compose up -d      then open http://YOUR-SERVER:7272
+services:
+  kometa:
+    image: kometateam/kometa:v3
+    container_name: kometa
+    environment:
+      TZ: America/Chicago
+      KOMETA_TIMES: "05:00"          # when to run each day; "05:00,17:00" for twice
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
+
+  collectarr:
+    image: ghcr.io/ixsofaxking/collectarr:latest
+    container_name: collectarr
+    environment:
+      TZ: America/Chicago
+      APP_PASSWORD: ""               # set one: this page can change Kometa's settings
+      KOMETA_CONTAINER: ""           # "kometa" turns on the Run and Test buttons; also uncomment the socket below
+    ports:
+      - "7272:7272"
+    volumes:
+      - ./config:/config             # must be the same folder Kometa uses
+      # Optional, for the Run and Test buttons. Access to the Docker socket is full control
+      # of this Docker host, so only turn it on with a password set above.
+      # - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    # user: "1000:1000"              # only if Kometa runs as this user too
