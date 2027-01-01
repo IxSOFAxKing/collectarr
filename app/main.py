@@ -14,12 +14,13 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory, session
 
 from . import checks, services
+from .account import Account
 from .runner import Runner, RunnerError
 from .staging import FOLDER, Staging, production_names
 from .store import Store, StoreError, digest, edit, parse, plain, same
 
 log = logging.getLogger("collectarr")
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 HEADER = ("# yaml-language-server: $schema=https://raw.githubusercontent.com/kometa-team/kometa/master/json-schema/config-schema.json\n"
           "# Written by Collectarr. You can still edit this file by hand: your comments are kept.\n\n")
 STARTER = {
@@ -36,21 +37,21 @@ STARTER = {
 STARTER_FILES = {"collection": "collections", "overlay": "overlays", "metadata": "metadata", "playlist": "playlists"}
 
 
-def create_app(config_dir=None, data_dir=None, password=None, container=None, sock="/var/run/docker.sock"):
+def create_app(config_dir=None, data_dir=None, container=None, sock="/var/run/docker.sock"):
     env = os.environ.get
     store = Store(config_dir or env("CONFIG_DIR", "/config"), data_dir or env("DATA_DIR") or None)
     runner = Runner(container if container is not None else env("KOMETA_CONTAINER", ""), sock)
     staging = Staging(store, env("KOMETA_CONFIG_DIR", "/config"))
-    password = password if password is not None else env("APP_PASSWORD", "")
+    account = Account(store)
     static = Path(__file__).parent / "static"
     app = Flask(__name__, static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=8 * 1024 * 1024, SESSION_COOKIE_NAME="collectarr", SESSION_COOKIE_HTTPONLY=True,
                       SESSION_COOKIE_SAMESITE="Strict", PERMANENT_SESSION_LIFETIME=30 * 86400)
     app.json.sort_keys = False
-    app.store, app.runner, app.staging = store, runner, staging
+    app.store, app.runner, app.staging, app.account = store, runner, staging, account
     setup_error = None
     try:
-        app.secret_key = hmac.new(store.key(), b"session:" + password.encode(), "sha256").digest()
+        app.secret_key = hmac.new(store.key(), b"session", "sha256").digest()
     except OSError as e:
         setup_error = f"The config folder ({store.root}) can't be written to: {e.strerror}. Check the volume and user in the compose file."
         app.secret_key = secrets.token_bytes(32)
@@ -65,10 +66,17 @@ def create_app(config_dir=None, data_dir=None, password=None, container=None, so
         # A page on another site can't add this header, so it can't act through someone's browser.
         if request.method != "GET" and request.headers.get("X-Collectarr") != "1":
             return jsonify(error="This request didn't come from the app."), 403
-        if password and not session.get("ok") and request.path not in ("/api/login", "/api/health"):
-            return jsonify(error="Enter the password.", kind="login"), 401
-        if setup_error and request.path not in ("/api/health", "/api/login"):
+        if request.path == "/api/health":
+            return None
+        if setup_error:
             return jsonify(error=setup_error, kind="setup"), 503
+        if request.path in ("/api/login", "/api/account/create"):
+            return None
+        who = account.read()
+        if who is None:
+            return jsonify(error="Create a login first.", kind="create"), 401
+        if session.get("id") != who["id"]:
+            return jsonify(error="Sign in first.", kind="login"), 401
         return None
 
     @app.after_request
@@ -108,19 +116,46 @@ def create_app(config_dir=None, data_dir=None, password=None, container=None, so
             raise StoreError("The request was incomplete. Reload the page and try again.")
         return store.reveal(value)
 
-    @app.post("/api/login")
-    def login():
+    def sign_in(who):
+        session.clear()
+        session.permanent = True
+        session["id"] = who["id"]
+        return jsonify(user=who["user"])
+
+    def attempt(user, password):
+        """Check a password, with a limit on wrong tries."""
         with gate:
             now = time.time()
             fails[:] = [t for t in fails if now - t < 300]
             if len(fails) >= 10:
-                return jsonify(error="Too many tries. Wait five minutes."), 429
-            if not hmac.compare_digest(str(body("password")["password"]).encode(), password.encode()):
+                raise StoreError("Too many tries. Wait five minutes.", status=429)
+            who = account.check(str(user), str(password))
+            if not who:
                 fails.append(now)
-                return jsonify(error="That password isn't right."), 401
-        session.permanent = True
-        session["ok"] = True
+            return who
+
+    @app.post("/api/account/create")
+    def account_create():
+        data = body("user", "password")
+        return sign_in(account.create(str(data["user"]), str(data["password"])))
+
+    @app.post("/api/login")
+    def login():
+        data = body("user", "password")
+        who = attempt(data["user"], data["password"])
+        return sign_in(who) if who else (jsonify(error="That user name or password isn't right."), 401)
+
+    @app.post("/api/logout")
+    def logout():
+        session.clear()
         return jsonify(ok=True)
+
+    @app.post("/api/account/password")
+    def account_password():
+        data = body("current", "password")
+        if not attempt(account.read()["user"], data["current"]):
+            raise StoreError("The current password isn't right.", status=403)
+        return sign_in(account.change(str(data["password"])))
 
     @app.get("/api/health")
     def health():
@@ -152,7 +187,7 @@ def create_app(config_dir=None, data_dir=None, password=None, container=None, so
             version=VERSION, kometa=checks.catalog()["kometa"], exists=h is not None, broken=broken, hash=h,
             config=store.hide(config if config is not None else STARTER),
             draft=bool(draft) and not broken, stale=bool(draft and not broken and draft.get("base") != h), base=draft["base"] if draft and not broken else h,
-            protected=bool(password), runner=runner.status(), log=last_run(store.root), writable=os.access(store.root, os.W_OK))
+            user=account.read()["user"], runner=runner.status(), log=last_run(store.root), writable=os.access(store.root, os.W_OK))
 
     @app.put("/api/draft")
     def draft_put():
@@ -497,8 +532,13 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     app = create_app()
     port = int(os.environ.get("PORT", "7272"))
-    if not os.environ.get("APP_PASSWORD"):
-        log.warning("No APP_PASSWORD is set: anyone who can reach this port can change Kometa's settings.")
+    if os.environ.get("APP_PASSWORD"):
+        log.warning("APP_PASSWORD is no longer used. Create your login in the browser, then remove it from the compose file.")
+    try:
+        if app.account.read() is None:
+            log.info("No login yet: open the page to create one.")
+    except StoreError as e:
+        log.error(e)
     log.info("Collectarr %s is on port %s, editing %s", VERSION, port, app.store.root)
     serve(app, host="0.0.0.0", port=port, threads=8, ident=None)
 

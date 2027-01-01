@@ -49,7 +49,7 @@ export async function api(method, path, body) {
   } catch { throw new ApiError("Can't reach the app. Check that its container is running.", 0); }
   const data = await r.json().catch(() => ({}));
   if (r.ok) return data;
-  if (r.status === 401 && data.kind === 'login' && hooks.login) { await hooks.login(); return api(method, path, body); }
+  if (r.status === 401 && data.kind && hooks.login) { await hooks.login(data.kind); return api(method, path, body); }
   throw new ApiError(data.error || `The app returned an error (${r.status}).`, r.status, data);
 }
 

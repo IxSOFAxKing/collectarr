@@ -7,9 +7,9 @@ Unofficial. Not made by the Kometa team, and not related to [RiffSphere/Collecta
 ## Install
 
 1. Save [`docker-compose.yml`](docker-compose.yml) on your Docker host, or point Komodo at this repository.
-2. Set `APP_PASSWORD`, and make sure both containers use the same config folder. If you already run Kometa, delete the `kometa` service and point Collectarr's volume at your existing config folder.
+2. Make sure both containers use the same config folder. If you already run Kometa, delete the `kometa` service and point Collectarr's volume at your existing config folder.
 3. Run `docker compose up -d`.
-4. Open `http://YOUR-SERVER:7272`.
+4. Open `http://YOUR-SERVER:7272` and create your login. Do this right away: until a login exists, whoever opens the page first can create it.
 
 If you have a `config.yml` already, it's loaded and your comments are kept.
 
@@ -48,17 +48,25 @@ With the Docker socket connected both are one click. Without it, the page shows 
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `APP_PASSWORD` | none | Password for the page. Without one, anyone who can reach the port can change your setup. |
 | `PORT` | `7272` | Port inside the container |
 | `CONFIG_DIR` | `/config` | Kometa's config folder |
 | `DATA_DIR` | `CONFIG_DIR/.collectarr` | Drafts, backups and the key that hides tokens |
 | `KOMETA_CONFIG_DIR` | `/config` | Where the Kometa container has the config folder mounted |
 | `KOMETA_CONTAINER` | none | Kometa's container name. Turns on the Run and Test buttons if the Docker socket is mounted too. |
 
-**The Run and Test buttons** need `/var/run/docker.sock`. Access to that socket amounts to root on the Docker host, so it's off by default. Set a password if you turn it on.
+**The Run and Test buttons** need `/var/run/docker.sock`. Access to that socket amounts to root on the Docker host, so it's off by default. Create your login before you turn it on.
+
+## Login
+
+There's one login, created on first launch. Change the password or sign out from the start page. If you forget it, remove the login and create a new one (your settings stay):
+
+```
+docker exec collectarr rm /config/.collectarr/account.json
+```
 
 ## Safety
 
+- The password is stored only as a salted hash. Ten wrong tries in five minutes pause signing in.
 - Tokens and keys are never sent back to the browser. You see `hidden-…` or "Saved" instead.
 - Every overwrite or delete makes a backup first (the last 40 per file). Backups contain your tokens, like `config.yml` itself.
 - If a file changed on disk since you opened it, you're asked before anything is replaced.

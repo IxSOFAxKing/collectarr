@@ -1,4 +1,4 @@
-import { h, fill, svg, icon, api, toast, ask, pick, hooks } from './dom.js';
+import { h, fill, svg, icon, api, act, toast, ask, dialog, pick, hooks } from './dom.js';
 import { control, label, mapBox } from './form.js';
 import { wizard, STEPS } from './wizard.js';
 import { filesPage, backupsPage, runPage } from './files.js';
@@ -113,7 +113,7 @@ function start(el) {
   h('div', { class: 'actions left' }, h('button', { class: 'primary big', onclick: () => app.go(next ? next[0] : 'collections') }, !S.exists && !S.draft ? 'Start with Plex' : next ? `Continue: ${next[2]}` : 'Change collections'), S.exists && !next && h('button', { class: 'big', onclick: () => app.go('run') }, 'Run and log'),
     S.draft && !S.stale && h('button', { class: 'big', onclick: discard }, 'Discard unsaved changes')),
   h('dl', { class: 'facts' }, [['Config folder', S.info.writable ? 'Connected' : "Can't be written to. Check the user in the compose file."], ['Kometa last ran', ran || 'Not yet'], S.log?.version && ['Kometa version', S.log.version], ['Options from', `Kometa ${S.info.kometa}`]].filter(Boolean).map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))),
-  !S.info.protected && h('p', { class: 'hint' }, 'No password is set, so anyone on your network who opens this page can change these settings. Set APP_PASSWORD in the compose file to require one.'));
+  h('p', { class: 'hint' }, `Signed in as ${S.info.user}.`), h('div', { class: 'actions left' }, h('button', { class: 'small', onclick: changePassword }, 'Change password'), h('button', { class: 'small', onclick: act(signOut) }, 'Sign out')));
 }
 async function discard() {
   if (!(await ask('Discard your changes?', 'Setup goes back to what\'s in config.yml.', 'Discard changes', true))) return;
@@ -122,13 +122,42 @@ async function discard() {
 }
 
 let asking = null;
-hooks.login = () => (asking ||= new Promise((ok) => {
-  const input = h('input', { id: 'pw', type: 'password', autocomplete: 'current-password', required: true });
+/** Sign in, or create the login when there isn't one yet. */
+hooks.login = (kind) => (asking ||= new Promise((ok) => {
+  const make = kind === 'create';
+  const box = (id, name, type, complete, hint) => { const input = h('input', { id, name: id, type, autocomplete: complete, required: true, autocapitalize: 'none', spellcheck: 'false', minlength: make && type === 'password' ? 8 : null }); return { input, row: h('div', { class: 'field' }, h('label', { htmlFor: id }, name), input, hint && h('p', { class: 'hint' }, hint)) }; };
+  const user = box('username', 'User name', 'text', 'username');
+  const pw = box('password', 'Password', 'password', make ? 'new-password' : 'current-password', make && 'At least 8 characters.');
+  const again = make && box('password2', 'Password again', 'password', 'new-password');
   const err = h('p', { class: 'result bad', role: 'alert' });
-  const form = h('form', { class: 'login', onsubmit: async (e) => { e.preventDefault(); try { await api('POST', 'login', { password: input.value }); form.remove(); document.body.classList.remove('locked'); asking = null; ok(); } catch (x) { fill(err, x.message); } } },
-    h('h1', {}, 'Collectarr'), h('div', { class: 'field' }, h('label', { htmlFor: 'pw' }, 'Password'), input), err, h('button', { class: 'primary' }, 'Sign in'));
-  document.body.classList.add('locked'); document.body.append(form); input.focus();
+  const done = () => { form.remove(); document.body.classList.remove('locked'); asking = null; ok(); };
+  const form = h('form', { class: 'login', onsubmit: async (e) => {
+    e.preventDefault(); fill(err);
+    if (make && pw.input.value !== again.input.value) { fill(err, "The two passwords don't match."); again.input.focus(); return; }
+    const button = form.querySelector('button'); button.disabled = true;
+    try { await api('POST', make ? 'account/create' : 'login', { user: user.input.value, password: pw.input.value }); done(); } catch (x) {
+      if (x.info?.kind === 'exists') { toast(x.message, true); setTimeout(() => location.reload(), 1500); }
+      fill(err, x.message);
+    } finally { button.disabled = false; }
+  } }, h('h1', {}, make ? 'Create your login' : 'Collectarr'), make && h('p', {}, "You'll use this to open Collectarr from now on. Write it down somewhere safe."),
+    user.row, pw.row, again && again.row, err, h('button', { class: 'primary' }, make ? 'Create login' : 'Sign in'));
+  document.body.classList.add('locked'); document.body.append(form); user.input.focus();
 }));
+async function changePassword() {
+  const done = await dialog('Change password', (close) => {
+    const box = (id, name, complete) => { const input = h('input', { id, type: 'password', autocomplete: complete, required: true, minlength: complete === 'new-password' ? 8 : null }); return [input, h('div', { class: 'field' }, h('label', { htmlFor: id }, name), input)]; };
+    const [old, oldRow] = box('pw0', 'Current password', 'current-password'), [pw, pwRow] = box('pw1', 'New password', 'new-password'), [again, againRow] = box('pw2', 'New password again', 'new-password');
+    const err = h('p', { class: 'result bad', role: 'alert' });
+    return h('form', { onsubmit: async (e) => { e.preventDefault(); if (pw.value !== again.value) return fill(err, "The two new passwords don't match."); try { await api('POST', 'account/password', { current: old.value, password: pw.value }); close(true); } catch (x) { fill(err, x.message); } } },
+      h('input', { type: 'text', autocomplete: 'username', value: S.info.user, hidden: true }), oldRow, pwRow, againRow, err, h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => close() }, 'Cancel'), h('button', { class: 'primary' }, 'Change password')));
+  });
+  if (done) toast('Password changed. Other browsers are signed out.');
+}
+async function signOut() {
+  if (app.guard?.() && !(await ask('Sign out without saving?', "This file has changes you haven't saved.", 'Sign out', true))) return;
+  app.guard = null; await app.flush().catch(() => {});
+  await api('POST', 'logout', {}); location.reload();
+}
 
 let was = '';
 window.addEventListener('hashchange', async () => {

@@ -10,6 +10,7 @@ from app.main import STARTER, create_app
 from app.store import StoreError, edit, parse, plain
 
 HEAD = {"X-Collectarr": "1"}
+LOGIN = {"user": "adam", "password": "correct horse"}
 CONFIG = """\
 # my notes
 plex:
@@ -38,7 +39,9 @@ def folder(tmp_path):
 
 @pytest.fixture
 def client(folder):
-    return create_app(folder, password="", container="").test_client()
+    c = create_app(folder, container="").test_client()
+    assert post(c, "/api/account/create", LOGIN).status_code == 200
+    return c
 
 
 def put(c, url, body):
@@ -206,14 +209,53 @@ def test_new_edit_delete_file(client, folder):
 
 
 # ---- access -----------------------------------------------------------------
-def test_password_and_header(folder):
-    c = create_app(folder, password="letmein", container="").test_client()
-    assert c.get("/api/state").status_code == 401
-    assert c.get("/").status_code == 200
-    assert post(c, "/api/login", {"password": "no"}).status_code == 401
-    assert post(c, "/api/login", {"password": "letmein"}).status_code == 200
+def test_first_launch_creates_login(folder):
+    app = create_app(folder, container="")
+    c, other = app.test_client(), app.test_client()
+    for method, url in (("get", "/api/state"), ("get", "/api/file?name=config.yml"), ("post", "/api/run"), ("post", "/api/logout")):
+        r = getattr(c, method)(url, headers=HEAD)
+        assert r.status_code == 401 and r.json["kind"] == "create", url
+    assert c.get("/").status_code == 200 and c.get("/api/health").status_code == 200
+    assert post(c, "/api/login", LOGIN).status_code == 401
+    assert post(c, "/api/account/create", {"user": "adam", "password": "short"}).status_code == 400
+    assert post(c, "/api/account/create", {"user": "  ", "password": "long enough"}).status_code == 400
+    assert c.post("/api/account/create", json=LOGIN).status_code == 403
+    assert post(c, "/api/account/create", LOGIN).status_code == 200
+    assert c.get("/api/state").json["user"] == "adam"
+    # only the first one counts
+    assert post(other, "/api/account/create", {"user": "eve", "password": "long enough"}).status_code == 409
+    assert other.get("/api/state").json["kind"] == "login"
+    assert LOGIN["password"] not in (folder / ".collectarr/account.json").read_text()
+    assert (folder / ".collectarr/account.json").stat().st_mode & 0o077 == 0
+
+
+def test_login_change_password_logout(folder):
+    app = create_app(folder, container="")
+    c, other = app.test_client(), app.test_client()
+    post(c, "/api/account/create", LOGIN)
+    assert post(other, "/api/login", {**LOGIN, "password": "nope"}).status_code == 401
+    assert post(other, "/api/login", {**LOGIN, "user": "eve"}).status_code == 401
+    assert post(other, "/api/login", {**LOGIN, "user": "Adam "}).status_code == 200
+    assert post(c, "/api/account/password", {"current": "wrong", "password": "brand new one"}).status_code == 403
+    assert post(c, "/api/account/password", {"current": LOGIN["password"], "password": "brand new one"}).status_code == 200
     assert c.get("/api/state").status_code == 200
-    assert c.delete("/api/draft").status_code == 403
+    assert other.get("/api/state").status_code == 401  # signed out by the change
+    assert post(other, "/api/login", LOGIN).status_code == 401
+    # survives a restart
+    again = create_app(folder, container="").test_client()
+    assert post(again, "/api/login", {"user": "adam", "password": "brand new one"}).status_code == 200
+    assert post(c, "/api/logout", {}).status_code == 200 and c.get("/api/state").status_code == 401
+
+
+def test_login_limit_and_damage(client, folder):
+    for _ in range(10):
+        post(client, "/api/login", {"user": "adam", "password": "x"})
+    assert post(client, "/api/login", LOGIN).status_code == 429
+    (folder / ".collectarr/account.json").write_text("{oops")
+    assert client.get("/api/state").status_code == 503
+    assert post(client, "/api/account/create", LOGIN).status_code == 503
+    (folder / ".collectarr/account.json").unlink()
+    assert client.get("/api/state").json["kind"] == "create"
 
 
 # ---- checks -----------------------------------------------------------------
@@ -251,7 +293,7 @@ def test_log_follow(client, folder):
 def test_unwritable(tmp_path):
     shutil.rmtree(tmp_path)
     tmp_path.write_text("not a folder")
-    c = create_app(tmp_path, password="", container="").test_client()
+    c = create_app(tmp_path, container="").test_client()
     assert c.get("/api/state").status_code == 503
 
 
@@ -307,7 +349,7 @@ TRIAL = {
 
 @pytest.fixture
 def staged(folder):
-    app = create_app(folder, password="", container="")
+    app = create_app(folder, container="")
     (folder / "movies.yml").write_text("collections:\n  Best:\n    tmdb_popular: 20\n    radarr_add_missing: true\n    server_preroll: x\n    visible_home: true\n")
     (folder / "edits").mkdir()
     (folder / "edits" / "a.yml").write_text("metadata: {}\n")
@@ -415,5 +457,5 @@ def test_draft_conflict_blocks_save(client, folder):
 def test_old_data_folder_moves(tmp_path):
     (tmp_path / ".perihelion").mkdir()
     (tmp_path / ".perihelion" / "key").write_bytes(b"k" * 32)
-    create_app(tmp_path, password="", container="")
+    create_app(tmp_path, container="")
     assert (tmp_path / ".collectarr" / "key").read_bytes() == b"k" * 32
